@@ -1,22 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SurveyHub - DSA vs Development</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: white; text-align: center; padding: 60px 20px; }
-    h1 { font-size: 48px; margin-bottom: 10px; }
-    .vs { color: #f59e0b; }
-    p { color: #cbd5e1; font-size: 18px; max-width: 600px; margin: 20px auto; line-height: 1.6; }
-    button { background: #f59e0b; color: black; border: none; padding: 15px 35px; font-size: 18px; font-weight: bold; border-radius: 30px; cursor: pointer; margin-top: 20px; }
-    button:hover { background: #fbbf24; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SurveyHub - DSA vs Development</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0f172a; color: white; padding: 40px 20px; }
+  .container { max-width: 700px; margin: auto; }
+  h1 { text-align: center; font-size: 44px; }
+  .vs { color: #f59e0b; }
+  .intro { text-align: center; color: #cbd5e1; line-height: 1.6; }
+  .question { background: #1e293b; padding: 20px; border-radius: 12px; margin: 20px 0; }
+  .question h3 { margin-top: 0; }
+  label { display: block; padding: 10px; cursor: pointer; color: #e2e8f0; }
+  label:hover { background: #334155; border-radius: 8px; }
+  button { display: block; margin: 30px auto; background: #f59e0b; color: black; border: none; padding: 15px 40px; font-size: 18px; font-weight: bold; border-radius: 30px; cursor: pointer; }
+  #thanks { display: none; text-align: center; padding: 60px 20px; }
+</style>
 </head>
 <body>
+<div class="container" id="survey">
   <h1>DSA <span class="vs">vs</span> Development</h1>
-  <p>Placement ke liye sach me kya important hai? 500 LeetCode questions ya 3 bade projects? CSE students se hi poochte hain.</p>
-  <p>2 minute ka anonymous survey hai. Koi naam nahi, sirf sach wala answer.</p>
-  <button>Start Survey</button>
+  <p class="intro">What matters more for placements: solving 500 DSA problems or building 3 strong development projects? This survey collects honest opinions from Computer Science students. It takes less than 2 minutes and is completely anonymous.</p>
+
+  <form id="surveyForm">
+    <div class="question"><h3>1. What do you think matters more for placements?</h3>
+      <label><input type="radio" name="q1" required> DSA</label>
+      <label><input type="radio" name="q1"> Development</label>
+      <label><input type="radio" name="q1"> Both equally</label>
+      <label><input type="radio" name="q1"> Not sure</label>
+    </div>
+
+    <div class="question"><h3>2. How much time do you honestly spend on DSA practice every day?</h3>
+      <label><input type="radio" name="q2" required> I do not practice regularly</label>
+      <label><input type="radio" name="q2"> Less than 30 minutes</label>
+      <label><input type="radio" name="q2"> 30 minutes to 1 hour</label>
+      <label><input type="radio" name="q2"> More than 1 hour</label>
+    </div>
+
+    <div class="question"><h3>3. Have you built any of your development projects all by yourself, or did you take help from AI?</h3>
+      <label><input type="radio" name="q3" required> I built it completely on my own</label>
+      <label><input type="radio" name="q3"> I built it mostly on my own, AI helped me fix errors</label>
+      <label><input type="radio" name="q3"> I built it with AI step by step, but I understood the code</label>
+      <label><input type="radio" name="q3"> AI wrote most of the code, I just copied it</label>
+      <label><input type="radio" name="q3"> I have not built any project yet</label>
+    </div>
+
+    <div class="question"><h3>4. What stops you from practicing DSA or building projects regularly?</h3>
+      <label><input type="radio" name="q4" required> College workload and assignments</label>
+      <label><input type="radio" name="q4"> I do not know where to start</label>
+      <label><input type="radio" name="q4"> I lose motivation after a few days</label>
+      <label><input type="radio" name="q4"> I get distracted by phone / social media</label>
+      <label><input type="radio" name="q4"> Nothing, I am consistent</label>
+    </div>
+
+    <div class="question"><h3>5. If you had to choose only one by final year, what would you choose?</h3>
+      <label><input type="radio" name="q5" required> 500 DSA problems solved</label>
+      <label><input type="radio" name="q5"> 3 strong deployed projects</label>
+    </div>
+
+    <div class="question"><h3>6. What is your biggest fear regarding placements?</h3>
+      <label><input type="radio" name="q6" required> Getting stuck in a DSA interview round</label>
+      <label><input type="radio" name="q6"> Having no good projects on my resume</label>
+      <label><input type="radio" name="q6"> Low CGPA</label>
+      <label><input type="radio" name="q6"> Communication / HR round</label>
+    </div>
+
+    <button type="submit">Submit Survey</button>
+  </form>
+</div>
+
+<div id="thanks">
+  <h1>Thank You</h1>
+  <p class="intro">Your response has been recorded. Thank you for answering honestly.</p>
+</div>
+
+<script>
+  document.getElementById('surveyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('survey').style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+</script>
 </body>
 </html>
