@@ -25,48 +25,48 @@
 
   <form id="surveyForm">
     <div class="question"><h3>1. What do you think matters more for placements?</h3>
-      <label><input type="radio" name="q1" required> DSA</label>
-      <label><input type="radio" name="q1"> Development</label>
-      <label><input type="radio" name="q1"> Both equally</label>
-      <label><input type="radio" name="q1"> Not sure</label>
+      <label><input type="radio" name="q1" value="DSA" required> DSA</label>
+      <label><input type="radio" name="q1" value="Development"> Development</label>
+      <label><input type="radio" name="q1" value="Both equally"> Both equally</label>
+      <label><input type="radio" name="q1" value="Not sure"> Not sure</label>
     </div>
 
     <div class="question"><h3>2. How much time do you honestly spend on DSA practice every day?</h3>
-      <label><input type="radio" name="q2" required> I do not practice regularly</label>
-      <label><input type="radio" name="q2"> Less than 30 minutes</label>
-      <label><input type="radio" name="q2"> 30 minutes to 1 hour</label>
-      <label><input type="radio" name="q2"> More than 1 hour</label>
+      <label><input type="radio" name="q2" value="I do not practice regularly" required> I do not practice regularly</label>
+      <label><input type="radio" name="q2" value="Less than 30 minutes"> Less than 30 minutes</label>
+      <label><input type="radio" name="q2" value="30 minutes to 1 hour"> 30 minutes to 1 hour</label>
+      <label><input type="radio" name="q2" value="More than 1 hour"> More than 1 hour</label>
     </div>
 
     <div class="question"><h3>3. Have you built any of your development projects all by yourself, or did you take help from AI?</h3>
-      <label><input type="radio" name="q3" required> I built it completely on my own</label>
-      <label><input type="radio" name="q3"> I built it mostly on my own, AI helped me fix errors</label>
-      <label><input type="radio" name="q3"> I built it with AI step by step, but I understood the code</label>
-      <label><input type="radio" name="q3"> AI wrote most of the code, I just copied it</label>
-      <label><input type="radio" name="q3"> I have not built any project yet</label>
+      <label><input type="radio" name="q3" value="I built it completely on my own" required> I built it completely on my own</label>
+      <label><input type="radio" name="q3" value="I built it mostly on my own, AI helped me fix errors"> I built it mostly on my own, AI helped me fix errors</label>
+      <label><input type="radio" name="q3" value="I built it with AI step by step, but I understood the code"> I built it with AI step by step, but I understood the code</label>
+      <label><input type="radio" name="q3" value="AI wrote most of the code, I just copied it"> AI wrote most of the code, I just copied it</label>
+      <label><input type="radio" name="q3" value="I have not built any project yet"> I have not built any project yet</label>
     </div>
 
     <div class="question"><h3>4. What stops you from practicing DSA or building projects regularly?</h3>
-      <label><input type="radio" name="q4" required> College workload and assignments</label>
-      <label><input type="radio" name="q4"> I do not know where to start</label>
-      <label><input type="radio" name="q4"> I lose motivation after a few days</label>
-      <label><input type="radio" name="q4"> I get distracted by phone / social media</label>
-      <label><input type="radio" name="q4"> Nothing, I am consistent</label>
+      <label><input type="radio" name="q4" value="College workload and assignments" required> College workload and assignments</label>
+      <label><input type="radio" name="q4" value="I do not know where to start"> I do not know where to start</label>
+      <label><input type="radio" name="q4" value="I lose motivation after a few days"> I lose motivation after a few days</label>
+      <label><input type="radio" name="q4" value="I get distracted by phone / social media"> I get distracted by phone / social media</label>
+      <label><input type="radio" name="q4" value="Nothing, I am consistent"> Nothing, I am consistent</label>
     </div>
 
     <div class="question"><h3>5. If you had to choose only one by final year, what would you choose?</h3>
-      <label><input type="radio" name="q5" required> 500 DSA problems solved</label>
-      <label><input type="radio" name="q5"> 3 strong deployed projects</label>
+      <label><input type="radio" name="q5" value="500 DSA problems solved" required> 500 DSA problems solved</label>
+      <label><input type="radio" name="q5" value="3 strong deployed projects"> 3 strong deployed projects</label>
     </div>
 
     <div class="question"><h3>6. What is your biggest fear regarding placements?</h3>
-      <label><input type="radio" name="q6" required> Getting stuck in a DSA interview round</label>
-      <label><input type="radio" name="q6"> Having no good projects on my resume</label>
-      <label><input type="radio" name="q6"> Low CGPA</label>
-      <label><input type="radio" name="q6"> Communication / HR round</label>
+      <label><input type="radio" name="q6" value="Getting stuck in a DSA interview round" required> Getting stuck in a DSA interview round</label>
+      <label><input type="radio" name="q6" value="Having no good projects on my resume"> Having no good projects on my resume</label>
+      <label><input type="radio" name="q6" value="Low CGPA"> Low CGPA</label>
+      <label><input type="radio" name="q6" value="Communication / HR round"> Communication / HR round</label>
     </div>
 
-    <button type="submit">Submit Survey</button>
+    <button type="submit" id="submitBtn">Submit Survey</button>
   </form>
 </div>
 
@@ -76,11 +76,34 @@
 </div>
 
 <script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRt0nMn9P2NJm8Y0WjRjGJP9akEF4y8YICvpDeE7z4r-7462dnGYsNi7NzYSdkCoeW7w/exec";
+
   document.getElementById('surveyForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    document.getElementById('survey').style.display = 'none';
-    document.getElementById('thanks').style.display = 'block';
-    window.scrollTo(0, 0);
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = "Submitting...";
+    btn.disabled = true;
+
+    const formData = new FormData(e.target);
+    const data = {
+      q1: formData.get('q1'),
+      q2: formData.get('q2'),
+      q3: formData.get('q3'),
+      q4: formData.get('q4'),
+      q5: formData.get('q5'),
+      q6: formData.get('q6')
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(data)
+    }).then(function() {
+      document.getElementById('survey').style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      window.scrollTo(0, 0);
+    });
   });
 </script>
 </body>
